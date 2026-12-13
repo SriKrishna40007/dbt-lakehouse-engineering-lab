@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_bronze_records
+    description: Typed view over Bronze records with an eligibility flag.
+    columns:
+      - name: record_id
+        description: Unique record identifier.
+        data_tests: [unique, not_null]
+      - name: source_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_source_systems')
+                field: source_id
+      - name: content_sha256
+        data_tests:
+          - sha256_format
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['accepted', 'changed', 'duplicate', 'rejected']
+  - name: stg_source_systems
+    columns:
+      - name: source_id
+        data_tests: [unique, not_null]
+      - name: data_classification
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['internal', 'confidential', 'restricted']

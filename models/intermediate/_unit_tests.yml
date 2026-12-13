@@ -1,0 +1,12 @@
+unit_tests:
+  - name: test_dedup_keeps_earliest_record
+    description: Two records with the same normalised hash keep only the earlier one.
+    model: int_records_deduplicated
+    given:
+      - input: ref('int_records_normalized')
+        rows:
+          - {record_id: B, source_id: SRC-HR, original_filename: b.pdf, content_sha256: x, ingested_at_utc: '2026-12-02 08:00:00', parser_version: '1.0', contract_version: '1.0', status: accepted, normalized_text: same, normalized_sha256: h1, word_count: 1, ingestion_date: '2026-12-02'}
+          - {record_id: A, source_id: SRC-HR, original_filename: a.pdf, content_sha256: y, ingested_at_utc: '2026-12-01 08:00:00', parser_version: '1.0', contract_version: '1.0', status: accepted, normalized_text: same, normalized_sha256: h1, word_count: 1, ingestion_date: '2026-12-01'}
+    expect:
+      rows:
+        - {record_id: A, source_id: SRC-HR, original_filename: a.pdf, content_sha256: y, ingested_at_utc: '2026-12-01 08:00:00', parser_version: '1.0', contract_version: '1.0', status: accepted, normalized_text: same, normalized_sha256: h1, word_count: 1, ingestion_date: '2026-12-01'}

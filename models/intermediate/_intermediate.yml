@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: int_records_normalized
+    description: Eligible Bronze records with normalised text, content hash, word count and date.
+    columns:
+      - name: record_id
+        data_tests: [unique, not_null]
+      - name: normalized_sha256
+        data_tests: [sha256_format]
+      - name: word_count
+        data_tests: [not_null]
+  - name: int_records_deduplicated
+    description: One record per normalised content hash (earliest wins).
+    columns:
+      - name: normalized_sha256
+        data_tests: [unique, not_null]

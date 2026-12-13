@@ -1,0 +1,34 @@
+version: 2
+models:
+  - name: dim_source_systems
+    description: Source system reference dimension.
+    columns:
+      - name: source_id
+        data_tests: [unique, not_null]
+  - name: fct_silver_records
+    description: >
+      Silver fact: typed, normalised, de-duplicated document records. Incremental on
+      ingested_at_utc; delete+insert on record_id.
+    columns:
+      - name: record_id
+        data_tests: [unique, not_null]
+      - name: source_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_source_systems')
+                field: source_id
+      - name: normalized_sha256
+        data_tests: [unique, sha256_format]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['accepted', 'changed', 'duplicate']
+  - name: mart_daily_source_metrics
+    description: Gold analytics mart with record and word counts per source and ingestion date.
+    columns:
+      - name: source_id
+        data_tests: [not_null]
+      - name: record_count
+        data_tests: [not_null]

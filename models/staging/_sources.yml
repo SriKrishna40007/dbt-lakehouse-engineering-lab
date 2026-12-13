@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: bronze
+    description: >
+      Immutable Bronze records produced by the Enterprise AI & Data ingestion layer.
+      Read here from CSV batch files that follow the platform's Bronze contract (v1.0).
+    meta:
+      external_location: "read_csv('{{ var('raw_bronze_glob') }}', header=true, union_by_name=true, all_varchar=true)"
+    tables:
+      - name: bronze_records
+        description: One row per ingested document record, as written by the ingestion service.
+        columns:
+          - name: record_id
+            description: Unique record identifier assigned at ingestion.
+          - name: source_id
+            description: Identifier of the originating source system.
+          - name: content_sha256
+            description: SHA-256 of the raw extracted text as ingested.
+          - name: status
+            description: Ingestion status (accepted, changed, duplicate or rejected).

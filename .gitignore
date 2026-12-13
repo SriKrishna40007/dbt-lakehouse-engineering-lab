@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# dbt
+target/
+dbt_packages/
+logs/
+# Local generated input data (keep committed seeds)
+data/raw/*.csv
+# Local secrets
+.env
+.env.*
+!.env.example

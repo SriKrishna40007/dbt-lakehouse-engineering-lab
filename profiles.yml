@@ -1,0 +1,7 @@
+enterprise_ai_data_dbt:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "target/lakehouse.duckdb"
+      threads: 2

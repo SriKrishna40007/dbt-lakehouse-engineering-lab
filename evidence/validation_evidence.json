@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-12T17:17:46Z",
+  "environment": {
+    "python": "3.12.3",
+    "dbt-core": "1.12.8",
+    "dbt-duckdb": "1.11.1",
+    "duckdb": "2.0.1"
+  },
+  "batch1": {
+    "eligible_bronze": 108,
+    "silver_records": 69,
+    "dbt_results": {
+      "pass": 29
+    }
+  },
+  "batch2": {
+    "eligible_bronze_total": 140,
+    "silver_records": 80,
+    "new_rows": 11,
+    "dbt_results": {
+      "pass": 29
+    }
+  },
+  "checks": [
+    {
+      "check": "batch1: Silver equals independent Python expectation",
+      "passed": true,
+      "detail": "69 records from 108 eligible"
+    },
+    {
+      "check": "batch1: all dbt data and unit tests pass",
+      "passed": true,
+      "detail": "{\"pass\": 29}"
+    },
+    {
+      "check": "batch2: incremental Silver equals independent expectation",
+      "passed": true,
+      "detail": "80 records from 140 eligible"
+    },
+    {
+      "check": "batch2: earlier Silver rows untouched",
+      "passed": true,
+      "detail": "11 new rows added"
+    },
+    {
+      "check": "batch2: incremental run added only new rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "batch2: fct_silver_records compiled with the incremental filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "batch2: all tests pass after incremental run",
+      "passed": true,
+      "detail": "{\"pass\": 29}"
+    },
+    {
+      "check": "negative: bad batch makes dbt tests fail",
+      "passed": true,
+      "detail": "4 tests failed as intended"
+    },
+    {
+      "check": "negative: removing the bad batch restores green",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "docs: manifest, catalog and lineage generated",
+      "passed": true,
+      "detail": "8 lineage edges"
+    }
+  ]
+}

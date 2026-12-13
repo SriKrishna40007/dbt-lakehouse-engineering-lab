@@ -1,0 +1,5 @@
+source_id,source_name,owner_team,data_classification
+SRC-HR,Human Resources Policies,People Operations,internal
+SRC-FIN,Finance Procedures,Finance,confidential
+SRC-OPS,Operations Runbooks,Platform Operations,internal
+SRC-LEGAL,Legal Templates,Legal,restricted
